@@ -1,8 +1,8 @@
 from pathlib import Path
 import pandas as pd
 
-from src.risk_metrics import sharpe_sortino
 from src.fetch_data import fetch_ohlcv_df
+from src.risk_metrics import graficar_sharpe_sortino, sharpe_sortino
 
 
 def main() -> None:
@@ -21,6 +21,13 @@ def main() -> None:
         close_col = "close" if "close" in ohlcv.columns else "Close"
         ret = ohlcv[close_col].pct_change()
         s, so = sharpe_sortino(ret, periods=365)
+
+        graficar_sharpe_sortino(
+            ret,
+            window=90,
+            periods=365,
+            out_path=f"outputs/risk/{safe_name}_sharpe_sortino.png",
+        )
 
         print(f"Guardado en: {output_path} | Filas: {len(ohlcv)}")
         print(f"Sharpe: {s:.2f} | Sortino: {so:.2f}")
