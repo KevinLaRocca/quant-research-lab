@@ -63,7 +63,7 @@ def main() -> None:
 
     for sym in symbols:
         print(f"Descargando {sym} (15m desde octubre)...")
-        ohlcv = fetch_ohlcv_df(exchange_id="binance", symbol=sym, timeframe="1d", since_iso="2022-01-01T00:00:00Z")
+        ohlcv = fetch_ohlcv_df(exchange_id="binance", symbol=sym, timeframe="15m", since_iso="2026-01-01T00:00:00Z")
         vol_s, ret_s = procesar_activo(sym, ohlcv, output_dir=output_dir, periods=365 * 96, suffix="15m")
         vols_moviles[sym] = vol_s
         retornos[sym] = ret_s
@@ -72,12 +72,12 @@ def main() -> None:
     bench_close_col = "close" if "close" in bench_ohlcv.columns else "Close"
     bench_ret = simple_returns(bench_ohlcv[bench_close_col].astype(float))
 
-    for sym in yahoo_simbols:
+    """for sym in yahoo_simbols:
         print(f"Descargando {sym} (1d)...")
         ohlcv = fetch_yahoo_df(sym, start="2022-01-01")
         vol_s, ret_s = procesar_activo(sym, ohlcv, output_dir=output_dir, periods=252, suffix="1d", benchmark_ret=bench_ret)
         vols_moviles[sym] = vol_s
-        retornos[sym] = ret_s
+        retornos[sym] = ret_s"""
 
     if len(vols_moviles) >= 2:
         df_vols = pd.DataFrame(vols_moviles).dropna().sort_index()
